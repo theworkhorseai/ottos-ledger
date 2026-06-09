@@ -1,0 +1,35 @@
+{
+  "_comment": "Append-only ledger of ACTUAL broker executions. Tom logs each fill with scripts/log-fill.sh (run on the laptop); the deterministic reconcile step (scripts/reconcile-fills.py) folds every 'unprocessed' fill into portfolio.json (positions, cash, closed_trades, realized P&L) BEFORE Otto runs each checkpoint, then flips it to 'reconciled'. This is the single source of truth for what actually filled. Otto NEVER writes here and NEVER hand-edits the derived position/cash/closed-trade math in portfolio.json. v1 handles equities only; the asset_type field is reserved for option/crypto later.",
+  "last_updated": "2026-06-04T19:00:03Z",
+  "fills": [
+    {
+      "id": "f-2026-06-03-001",
+      "logged_at": "2026-06-03T14:05:47Z",
+      "executed_at": "2026-06-03T14:05:00Z",
+      "ticker": "NVDA",
+      "asset_type": "equity",
+      "side": "buy",
+      "price": 219.68,
+      "dollars": 220.0,
+      "stop": 214.0,
+      "links_recommendation": "NVDA",
+      "note": "half-size; second half deferred to AVGO confirmation + zone hold next AM",
+      "target": "238-240",
+      "status": "reconciled",
+      "reconciled_at": "2026-06-03T14:05:49Z"
+    },
+    {
+      "id": "f-2026-06-04-001",
+      "logged_at": "2026-06-04T13:32:47Z",
+      "executed_at": "2026-06-04T13:32:47Z",
+      "ticker": "NVDA",
+      "asset_type": "equity",
+      "side": "sell",
+      "price": 213.09,
+      "close": true,
+      "note": "stopped out at open; line failed after AVGO guide-miss de-rate; gapped ~207 premarket, recovered to ~214, could not hold",
+      "status": "reconciled",
+      "reconciled_at": "2026-06-04T19:00:03Z"
+    }
+  ]
+}

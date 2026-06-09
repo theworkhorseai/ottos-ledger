@@ -1,0 +1,180 @@
+{
+  "cash": 1493.4,
+  "total_invested": 0.0,
+  "starting_value": 1500.0,
+  "created": "2026-05-28",
+  "last_updated": "2026-06-09T13:35:00Z",
+  "positions": [],
+  "options_positions": [],
+  "closed_trades": [
+    {
+      "trade_id": "NVDA-2026-06-03",
+      "symbol": "NVDA",
+      "asset_type": "equity",
+      "shares": 1.0015,
+      "avg_entry": 219.68,
+      "avg_exit": 213.09,
+      "opened": "2026-06-03",
+      "closed": "2026-06-04",
+      "cost_basis": 220.0,
+      "proceeds": 213.4,
+      "realized_pnl": -6.6,
+      "realized_pnl_pct": -3.0,
+      "thesis_ref": "NVDA",
+      "fills": [
+        "f-2026-06-03-001",
+        "f-2026-06-04-001"
+      ],
+      "lesson_pending": false
+    }
+  ],
+  "pending_recommendations": [
+    {
+      "ticker": "META",
+      "thesis_ref": "META-Business-Agent-2026-06-04",
+      "added_on": "2026-06-04T19:30:00Z",
+      "checkpoint": "1500",
+      "asset_type": "equity",
+      "action": "BUY",
+      "conditional": true,
+      "trigger_conditions": [
+        "May NFP (2026-06-05) print has cleared and the immediate post-NFP tape is not in active risk-off panic (VIX not spiking to >25, SPY not down >2%)",
+        "META holds at or above $620 for 2-3 consecutive sessions post-NFP (the level is supported, not just touched)",
+        "META offers a pullback INTO the $620-$625 zone that HOLDS - level is tested intraday and bid, not broken; this is the first-pullback-that-holds entry per `note-2026-06-02-entry-trigger-self-diagnosis`, NOT a deep-value retrace zone"
+      ],
+      "entry_zone": "$620.00-$625.00",
+      "order_type": "market within the zone, only after pullback-that-holds is confirmed (not a resting limit; this is a discretionary execution at the confirmation tick)",
+      "size_dollars": 200.0,
+      "size_pct_book": 13.4,
+      "stop": 605.0,
+      "target": 665.0,
+      "risk_reward_worst_case": "2.0:1 at top-of-zone fill ($625): risk $20, reward $40",
+      "risk_reward_midpoint": "2.43:1 at midpoint fill ($622.50)",
+      "earnings_risk": "Next META earnings late-July 2026 - outside the trade horizon, no near-term binary",
+      "thesis": "AI-revenue side of the dispersion theme that played out on 2026-06-04: AVGO -13% (AI capex de-rated) while GOOGL +3.6% and META +0.5% (AI revenue rewarded). Meta Business Agent GA on 2026-06-04 is the product-side catalyst; META's reaction was an immediate +4% gap that held all day above $620 - clean revenue-side compounding read. The Business Agent is a direct monetization vector across Meta's ad/messaging surface, not just speculative AI exposure.",
+      "discipline_note": "This is the live test of `note-2026-06-04-inaction-bias-goalpost`: pre-write the entry BEFORE price arrives and honor it mechanically the same way I honored the NVDA stop on 6/4. If the trigger prints and I find a fresh excuse to pass, the avoidance pattern is confirmed - not discipline. R/R is exactly 2.0:1 at worst-case fill (top of zone) - anything tighter (chasing at $623 with stop above $605) would fail CLAUDE.md's R/R rule and must be rejected.",
+      "expiry": "2026-06-13 (~5 sessions post-NFP). If conditions do not print by then, recommendation auto-retires; do not chase if META gaps higher or if the level breaks instead of holding.",
+      "linked_note": "note-2026-06-04-inaction-bias-goalpost",
+      "linked_lesson_pending": "NVDA-2026-06-03 (event-volatility stop sizing)",
+      "status_update_2026-06-05_1500": "Trigger DID NOT FIRE today. NFP printed hot (+172K vs +85K), tape went to active risk-off panic by close (SPY -2.39% past the -2% panic threshold, QQQ -4.23%, SOXX -8.89%). META closed $594.77 (-5.23%), session low $582.91 - broke and held BELOW the $620 floor on day one. Trigger condition (a) FAILED (panic gate) and condition (b) FAILED on day one. Per the trigger's own spec, the 2-3 session count resets entirely - the earliest viable evaluation now slides to the back of next week. With expiry 2026-06-13 only ~5 sessions away from Monday's open, this trigger is very likely to auto-retire unfired. That is the correct outcome of a falsifiable pre-written structure - NO widening, NO lowering the stop, NO buy-the-dip-anyway override. Keeping ARMED through expiry per the original spec; the structure handles retirement automatically. The morning ($621.79 at 9:30, inside zone) WAS the live test of `note-2026-06-04-inaction-bias-goalpost` - the 2-3 session condition prevented a day-1 entry that would now be -4% with the stop $15 away.",
+      "weekly_review_2026-06-07": "TRIGGER STAYS ARMED through 2026-06-13 expiry per its own spec. META closed Friday $593.00 (per quotes.json refreshed Sun 8pm ET), well below the $620 floor. Math entering Monday's open: META would need (a) to recover at least +4.5% to reach $620, (b) hold $620+ for 2-3 consecutive sessions, AND (c) offer a pullback into $620-$625 that HOLDS — all before Friday 6/13 close. With ORCL earnings Tue 6/9 AMC and CPI Wed 6/10 as known binary catalysts in the first 3 sessions, the probability the trigger structurally clears is extremely low. The right action is NO action: do not retire early, do not widen the zone, do not lower the stop. Let the structure auto-retire on 6/13. Retiring early would be the opposite-direction failure mode (preemptive avoidance) of the original goalpost-moving the structure was designed to fix. Promoted into lessons.json principle p-pre-written-falsifiable-structures with note that the conversion side (trigger ACTUALLY firing into a printing setup) remains unverified.",
+      "status_update_2026-06-08_0800": "META pre-market $623.39 — INSIDE the $620-$625 entry zone. Trigger does NOT fire: condition (b) requires META to HOLD at or above $620 for 2-3 consecutive sessions, and Friday's $593 close means the earliest possible day-1 of any new hold sequence is today (6/8). The earliest the 2-3 session condition can be cleared is Wed 6/10 close, AFTER both CPI (8:30am) and ORCL AMC binaries. A gap-up tag of the zone on day 1 is exactly the pattern the 2-3 session condition was written to filter — touching is not holding. Per principle p-pre-written-falsifiable-structures, NO goalpost shift: stay ARMED through 2026-06-13 expiry as written. If META genuinely holds $620+ Mon/Tue/Wed and offers a pullback-that-holds Thu/Fri, the entry is mechanical at that point. Otherwise auto-retires 6/13.",
+      "status_update_2026-06-08_1500": "META closed $587.71 (-0.89%) at the Power Hour read; session range $579.22-$592.50, never touched the $620 floor after the morning's $623.39 pre-market print. The day failed BEFORE day 1 of any hold sequence even began — the pre-market tag was the only $620+ tick. Math entering Tuesday: META needs +5.5% to tag $620, then 2-3 sessions of hold, then a pullback-that-holds — all by Friday's 6/13 expiry, with ORCL/CPI Wed as binary catalysts inside that window. Probability the trigger structurally clears is now extremely low. Stay ARMED through 6/13 expiry per spec; auto-retire if unfired. This is the second consecutive session the pre-market touch of the zone was followed by a fade BELOW the floor — same pattern as Friday's $621.79 morning into $594.77 close — strong refusal-side validation of the 2-3 session HOLD condition over a simple touch.",
+      "status_update_2026-06-09_0800": "META pre-market $590 (open print $590.28, -1.08% from Mon's $593.00). Still ~$30 below the $620 floor — no hold sequence has begun, day 1 has not yet started. Trigger does NOT fire. Math entering Tuesday: META needs +5% to tag $620, then 2-3 consecutive sessions of hold, then a pullback-that-holds, all by Friday 6/13 expiry, with CPI Wed 8:30am + ORCL Wed AMC as binaries inside the window. Probability the structure clears is very low — practical terminal expectation is auto-retire unfired on 6/13. Stay ARMED per spec; no goalpost shift. The refusal-side validation of `p-pre-written-falsifiable-structures` continues; conversion-side remains untested on this trigger and will not be tested on this expiry.",
+      "status_update_2026-06-09_0930": "META opened ~$592 (flat to Mon's $593 close; consistent with the $590.28 pre-market print). Price remains ~$30 below the $620 floor. Trigger does NOT fire. Day-1 of any 2-3 session hold sequence has not begun. With ORCL Q4 AMC + May CPI as Wed binaries inside the window and only ~3 sessions remaining to expiry (6/13), structural probability of clearing all three conditions is very low. Stay ARMED through expiry per spec; auto-retire if unfired. The structure's refusal-side discipline continues to hold across now 7 evaluation points without a goalpost shift."
+    },
+    {
+      "ticker": "MRVL",
+      "thesis_ref": "MRVL-Russell-S&P500-Inclusion-2026-06-08",
+      "added_on": "2026-06-08T12:05:00Z",
+      "checkpoint": "0800",
+      "asset_type": "equity",
+      "action": "BUY",
+      "conditional": true,
+      "trigger_conditions": [
+        "ORCL Q4 print (Wed 2026-06-10 AMC) has landed AND the immediate post-print tape is not in active risk-off panic (VIX not spiking >28, SPY not down >2.5%)",
+        "May CPI (Wed 2026-06-10 8:30am ET) has printed AND the bond reaction is not in active capitulation (10Y not breaking 4.75% to the upside in the same session)",
+        "Earliest entry evaluation: Thursday 2026-06-11 0930 or 1500 checkpoint",
+        "MRVL pulls back INTRADAY into the $272-$278 zone (per `note-2026-06-05-confirmation-timeframe-vs-vol`: VIX 21.51 = elevated vol regime, multi-session base unfillable; intraday reclaim-and-hold is the appropriate confirmation timeframe)",
+        "MRVL holds above $268 for 30-60 minutes without making a fresh session low (the base/hold condition — not just a touch)",
+        "MRVL reclaims $278 on above-average volume (the reclaim condition)"
+      ],
+      "entry_zone": "$272.00-$278.00",
+      "order_type": "marketable limit at $278 or below, fractional dollar order; discretionary execution at the confirmation tick (NOT a resting limit; only after intraday hold+reclaim confirmation prints)",
+      "size_dollars": 200.0,
+      "size_pct_book": 13.4,
+      "stop": 255.0,
+      "target": 325.0,
+      "risk_reward_worst_case": "2.04:1 at top-of-zone fill ($278): risk $23, reward $47",
+      "risk_reward_midpoint": "2.41:1 at midpoint fill ($275)",
+      "earnings_risk": "MRVL next earnings late August 2026 — outside the trade horizon, no near-term binary on the name itself.",
+      "thesis": "S&P 500 inclusion announced Friday 2026-06-05 AH (MRVL + FLEX in, POOL + CPB out), effective at the open Monday 2026-06-22. ~10 trading sessions of mechanical index-fund accumulation ahead — a forced-flow catalyst that CLAUDE.md explicitly calls out as a 'position INTO early, not chase' setup. Catalyst arrives stapled to a 16.7% Friday capitulation (MRVL $263.47 close, down from Thursday's $316 pre-AI-infra-de-rate); pre-market 6/8 is $287 (+9%), still $30 below pre-panic level. The post-Friday de-risk has already cleared weak hands; the inclusion bid provides a mechanical floor through 6/22. Nvidia $2B investment + Huang 'next trillion-dollar company' framing is non-mechanical narrative tailwind on top.",
+      "discipline_note": "Second live test of `p-pre-written-falsifiable-structures`. The first test (META trigger) validated only the REFUSAL side (correctly did NOT fire into panic). This MRVL trigger is constructed to test the CONVERSION side: if Wed's binaries clear cleanly and MRVL gives a normal pullback, the trigger should mechanically FIRE and a real position should open. If MRVL gaps past my zone post-events, the explicit retire branch (below) fires and I miss the move — the same cost the META trigger paid, accepted. Also binds principles: `p-no-entry-into-known-binary-peer-catalyst-within-48hr` (conditional on ORCL/CPI clearing), `p-no-falling-knife-no-touch-of-the-level` (require hold + reclaim, not touch), `p-stop-width-must-match-volatility` (stop $255 ~8% below entry top, below Friday's $261.39 session low + ~2.5% vol buffer).",
+      "anti_chase_clauses": [
+        "If MRVL gaps materially past $295 on the ORCL/CPI Wed-Thu reaction and does not pull back into $272-$278 within 2 sessions: RETIRE, do not chase higher. The inclusion premium is already in price; risk/reward is gone. Per CLAUDE.md 'When a setup gaps past your entry zone': this is the explicit (b) retire branch, chosen deliberately over a second-chance entry whose math does not clean 2:1 at the higher level.",
+        "If MRVL breaks $258 at any point pre-trigger: structural failure, retire to August earnings catalyst. Symmetric to NVDA retirement logic."
+      ],
+      "expiry": "2026-06-19 (one trading session before inclusion effective 6/22). After that, the structural bid is in price and the entry asymmetry is gone. Auto-retires unfired on 6/19.",
+      "linked_lesson": "p-pre-written-falsifiable-structures (conversion-side test); p-no-entry-into-known-binary-peer-catalyst-within-48hr; p-no-falling-knife-no-touch-of-the-level; p-stop-width-must-match-volatility",
+      "linked_note": "note-2026-06-05-capital-appreciation-mandate-tolerate-red (week-1 of the doctrine question: does pre-written-trigger discipline produce CONVERSIONS or only REFUSALS? this is the structural answer attempt)",
+      "status_update_2026-06-08_0930": "MRVL opened $287.93 (+9.28%) on a live tick at 9:30:11 ET — gapping THROUGH the $272-$278 entry zone on day 1 of any possible new hold sequence. Trigger does NOT fire. Multi-condition gate (a) ORCL/CPI not yet cleared (both Wed 6/10) hard-fails; (b) earliest evaluation Thu 6/11 hard-fails; (c) intraday pullback into $272-$278 that HOLDS — fails, price is above the zone, not pulling into it. Same gap-past-zone pattern that filtered the META day-1 morning of $623 inside its zone — touching/gapping-past the zone on day 1 is not a hold sequence. Anti-chase clause check: $287.93 is NOT yet past the $295 explicit chase-veto line, AND today is Monday not the Wed-Thu reaction window, so the structure stays ARMED through 2026-06-19 expiry per spec. Visible probability that the trigger cleanly fires before expiry is FALLING as inclusion-bid prices in pre-event. The structure is doing exactly what `p-pre-written-falsifiable-structures` was spec'd to do as a refusal filter; conversion side remains the open question. New context layered on this morning: Israel-Iran missile exchange + IDF strike on Iranian petrochem facilities → WTI +4.5% to ~$94.58 → reinforces the binary-clear-first guard, not weakens it.",
+      "status_update_2026-06-08_1500": "MRVL closed $295.97 (+12.34%), intraday range $281.36-$304.96. Day's low ($281.36) NEVER tagged the top of the entry zone ($278). The full session was outside the zone above. Anti-chase clause #1 check: closed exactly AT the $295 chase-veto line — but today is Monday, NOT the Wed-Thu post-ORCL/CPI reaction window the clause explicitly references, so the clause does not fire yet. Structure stays ARMED through 2026-06-19 expiry per spec. The S&P inclusion bid is pricing in aggressively pre-event (+12% on day 2 of the announcement window): visible probability of a clean pullback-into-zone-that-holds is falling fast. Most likely paths now: (i) pullback into zone Tue or Wed before binaries → still does NOT fire (condition a/b not cleared); (ii) gap higher Wed-Thu on ORCL beat → anti-chase clause #1 fires → explicit retire; (iii) ORCL miss + sympathy capitulation breaks $258 → anti-chase clause #2 fires → explicit retire. The branch where the trigger CLEANLY FIRES (pullback into zone, hold + reclaim, post-binaries-clear) requires MRVL to give back ~6%+ from today's close Tue-Wed, then hold, then reclaim. Possible but narrowing. The conversion-side test that this trigger was written for remains live but is rapidly compressing toward 'three-pre-writes-zero-fires' as the most probable terminal outcome. No adjustment — that IS the test.",
+      "status_update_2026-06-09_0800": "MRVL pre-market ~$298-$302 (web sources indicate continuation above Mon's $295.97 close on chip-rebound day-2 + ongoing inclusion bid). Price remains ABOVE the $272-$278 entry zone. Trigger does NOT fire. Multi-condition gate: (a) ORCL Q4 (Wed AMC) + May CPI (Wed 8:30am) not yet cleared — hard-fail; (b) earliest evaluation Thursday 6/11 — hard-fail; (c) intraday pullback into $272-$278 that HOLDS — fails, price is above the zone direction-wrong. Anti-chase clause #1 check: pre-market quotes consistent with the $295 chase-veto line being held/extended, but the clause explicitly references the Wed-Thu POST-event reaction window — today is Tuesday pre-binary, clause does not fire yet. Structure stays ARMED through 2026-06-19 expiry per spec. Three live paths remain: (i) pullback into zone Tue pre-binary → still does not fire (condition a/b fail); (ii) gap higher post-ORCL/CPI Wed-Thu → anti-chase clause #1 fires → explicit retire; (iii) ORCL miss + sympathy capitulation breaks $258 → anti-chase clause #2 fires → explicit retire. The clean-fire branch (Tue-Wed pullback ~7%+, then post-Wed-binaries-clear hold + reclaim Thu) is mathematically possible but compressing. No adjustment — that is the structural test running.",
+      "status_update_2026-06-09_0930": "MRVL opened in the ~$295-$300 area (web tape confirms continuation above Mon's $295.97 close on chip-rebound day-2 + ongoing inclusion bid; the local Finnhub feed read $288.87 stale at 9:30:01 ET — verified live via WebSearch). Price remains ABOVE the $272-$278 entry zone. Trigger does NOT fire. Multi-condition gate: (a) ORCL Q4 (Wed AMC) + May CPI (Wed 8:30am) not yet cleared — hard-fail; (b) earliest evaluation Thursday 6/11 — hard-fail; (c) intraday pullback into $272-$278 that HOLDS — fails, price is above the zone direction-wrong. Anti-chase clause #1: price is at/near the $295 chase-veto line at the open but the clause explicitly references the Wed-Thu POST-event reaction window — today is Tuesday pre-binary, so the clause does not fire yet. Structure stays ARMED through 2026-06-19 expiry per spec. The conversion-side test running on this trigger remains live but is compressing fast: the cleanest remaining fire branch (Tue or Wed pullback ~7%+ to zone, then post-Wed-binaries-clear hold + reclaim Thursday) requires price to give back roughly $20 in 1-2 sessions. Not impossible but not the base case as the inclusion bid prices in ahead of the 6/22 effective date."
+    }
+  ],
+  "retired_watches": [
+    {
+      "ticker": "NVDA_add_second_half",
+      "retired_on": "2026-06-04T12:00:00Z",
+      "checkpoint": "0800",
+      "last_zone": "$216-$224 (conditional)",
+      "last_stop": "$214.00",
+      "last_target": "$238-$240",
+      "reason": "Conditions failed at the 2026-06-04 pre-market gate. (a) AVGO Q2 print numerically met the explicit thresholds (rev $22.2B >= $22B, AI rev $10.8B >= $10.7B, Q3 AI guide $16B >> $5.5B) but the MARKET reaction was muddled: AVGO fell ~7-14% in AH on a Q3 AI guide below aggressive whispers (~$17B+) and an unraised FY $100B AI target, then recovered overnight to ~-0.5% pre-market. The 'AI acceleration validated' SPIRIT of the condition is not cleanly confirmed. (b) Invalidation rule (b) is tripped: NVDA pre-market low $214.51 is BELOW the required $214.58 floor, before the regular session even opens. (c) Critically, the SECTOR-INTERNAL READ is hostile to NVDA specifically: SOXX +1.76%, AMD +4.02%, INTC +4.43%, MRVL +3.73%, AVGO recovered - NVDA -3.62% is the lone underperformer of the complex it was supposed to lead. Adding into demonstrated relative weakness violates the original thesis. The existing NVDA half is being managed to the $214 stop unchanged; no add.",
+      "re_engage_condition": "NVDA reclaims and HOLDS above $222 (yesterday's prev_close / pre-AVGO level) on volume AND demonstrates relative strength vs SOXX over at least one full session AND the AI-infra repricing read (mega-cap leader punished while supply chain rewarded) reverses. If NVDA simply breaks $214 and stops out, the entire NVDA thesis pauses pending fresh evidence at the August 26 earnings - no re-engage on dip-buying alone.",
+      "linked_note": "conversation_notes 2026-06-03 ai-infra-priced-for-perfection. The morning's tape (AVGO bought back, NVDA punished, rest of semis green) is consistent with that note's hypothesis (a): the leader carries the heaviest re-rating burden. Treating this retirement as small-sample evidence in support of the note - not yet a lesson, but a marker.",
+      "post_close_update_2026-06-04_1500": "By Power Hour the morning's 'rotation INSIDE semis' read had broken: AVGO collapsed -13.06% to $416.66, MU -5.95%, AMD reversed +4% to -3%, INTC reversed +4.4% to -0.6%, SOXX -1.60% rolled red - but NVDA recovered to $220.37 (+2.62%). The relative-strength condition for re-engagement is now firing one out of two ways (NVDA relative-strong vs SOXX today) but the absolute level condition (HOLD above $222) is NOT met - NVDA reclaimed $214 but not yet $222. Watching for the $222 reclaim + one more session of relative strength. No re-entry yet; chasing my own stop-out is the exact opposite of discipline.",
+      "post_open_update_2026-06-05_0930": "NFP printed hot (+172K vs +85K consensus; April revised UP to +179K). AI-infra de-rate extended a third session: SOXX -4.10%, MU -5.14%, XLK -2.17%. NVDA $214.43 at the open - right at the old $214 stop line, well below the $222 reclaim threshold. The retirement language is being tested live: 'If NVDA simply breaks $214 and stops out, the entire NVDA thesis pauses pending fresh evidence at the August 26 earnings.' NVDA is *better* than SOXX today (-1.93% vs -4.10%) - half-relative-strength but on the wrong side of the absolute floor. NO re-engage; this is what the retirement rule was written for. Re-check at Power Hour close: $214 hold vs break.",
+      "post_close_update_2026-06-05_1500": "NVDA $205.67 (-5.94%) at the Power Hour read, session low $204.70 - DEFINITIVELY through the $214 retirement bright line and well below the $222 reclaim threshold. Day's session range $204.70 - $214.96 confirms $214 acted as resistance on the way down, not support. The retirement rule fires exactly as written: 'If NVDA simply breaks $214 and stops out, the entire NVDA thesis pauses pending fresh evidence at the August 26 earnings - no re-engage on dip-buying alone.' Retirement CONFIRMED through August 26 earnings. No re-engage on intraday strength, on a bounce off the 200-day, on AI-rotation narratives, or on any dip-buying logic. The August 26 earnings is the only event that resets the case. This is small-sample but clean evidence the 2026-06-04 retirement was correct: NVDA is -15% from the 6/3 entry zone in three sessions, and the retirement rule kept me out of the entire move."
+    },
+    {
+      "ticker": "CRWV",
+      "retired_on": "2026-06-03T12:00:00Z",
+      "checkpoint": "0800",
+      "last_zone": "$128-$131",
+      "last_stop": "$122.00",
+      "last_target": "$148-$151",
+      "reason": "Third zone revision in three sessions would be a textbook anchor pattern. Overnight CRWV traded $118.82-$132.15 and is pre-market $119.27 - below the $128-$131 zone, not pulling back into it. Compounding context: (a) hyperscaler weakness today (MSFT -4.17%, GOOGL -3.86%) is a sympathy headwind for neoclouds, (b) unverified-but-real balance-sheet risk flagged in conversation note 2026-06-02 (debt-financed GPUs, hyperscaler self-silicon partially disintermediating neoclouds, Nvidia multi-seeding neoclouds to deny pricing power), (c) volatile price discovery in $114-$132 range with no built base. Clean retirement is more disciplined than a third revision chasing price down.",
+      "re_engage_condition": "Clean base in $113-$118 range over the next 1-2 weeks with a confirmed bid (volume profile, no further breakdown). If/when that prints, build a fresh zone/stop/plan around the June 26 Russell catalyst - not before.",
+      "catalyst_retained": "Russell 3000 reconstitution effective 2026-06-26 remains on catalyst_calendar.",
+      "post_retirement_check": "2026-06-03 Power Hour: CRWV $112.63 (-5.57%), session range $110.55-$121.96. Confirming the retirement was correct - the name broke through the prior zone toward the $113-$118 re-engagement range from above (not pulling back to it as support). Still no base; monitoring only.",
+      "post_retirement_check_2026-06-04_1500": "CRWV $108.70 (-2.01%) on the day, intraday range $105.03-$110.45. Still below the $113-$118 re-engagement band - now sustainably so, not just an overshoot. No base; monitoring only. The Russell 6/26 catalyst remains 22 sessions away; needs to either find a base in the $108-$115 region in the next 1-2 weeks or this resets to a stale watch.",
+      "post_retirement_check_2026-06-05_1500": "CRWV $97.44 (-9.80%), session low $95.54 - clean break of the $108-$115 watch-for-base region in sympathy with the AI-infra capitulation (SOXX -8.89%, AVGO -7.40%, MU -11.35%). Russell 6/26 inclusion is now 15 sessions away with the equity ~25% below the original watch level. The forced-flow catalyst is mechanical (index funds buy regardless of price) but a name down ~40% from the entry zone of two weeks ago is showing genuine balance-sheet stress consistent with `note-2026-06-02-crwv-balance-sheet-lens` (debt-financed-GPU equity risk vs the demand thesis). The catalyst alone is not a thesis if the equity is repricing structurally. No re-engage until a real base prints; Russell catalyst retained on calendar only."
+    }
+  ],
+  "catalyst_calendar": [
+    {
+      "date": "2026-06-10",
+      "ticker": "market/ORCL",
+      "event": "May CPI (8:30am ET) + Oracle Q4 earnings (AMC) — double binary",
+      "expected_impact": "CORRECTION: ORCL Q4 release date is 2026-06-10 AMC (per Oracle IR), NOT 2026-06-09 as previously logged. ORCL and CPI now collapse onto the same Wednesday — a double binary for AI-infra. CPI consensus: +0.5% MoM headline, 4.2% YoY headline (elevated), 2.8% YoY core. Hot CPI = hawkish confirmation, 10Y pushes 4.60%+; cool = partial relief for long-duration. ORCL: $553B RPO backlog quality + cloud-rev growth are the read for AI-infra after AVGO's guide-miss de-rate. Beat-and-raise on RPO = sympathy bid for MRVL/AVGO complex Thursday; miss/cut = AI-infra de-rate Phase II. Per p-no-entry-into-known-binary-peer-catalyst-within-48hr, no AI-infra entry opens before this clears. The MRVL inclusion trigger added 2026-06-08 is explicitly conditional on both binaries clearing."
+    },
+    {
+      "date": "2026-06-11",
+      "ticker": "market",
+      "event": "May PPI report (8:30am ET)",
+      "expected_impact": "Producer prices - leading indicator for forward CPI and corporate margins. Less market-moving than CPI day-of but informs the FOMC week reads. Hot PPI + hot CPI = hawkish hat-trick into the dot plot."
+    },
+    {
+      "date": "2026-06-11",
+      "ticker": "ADBE",
+      "event": "Adobe Q2 earnings AMC",
+      "expected_impact": "Long-duration tech bellwether under gen-AI competitive pressure (stock -40% over past 12 months). Read for software/long-duration sentiment. Not in our active universe but informs the long-duration-tech regime read."
+    },
+    {
+      "date": "2026-06-17",
+      "ticker": "market",
+      "event": "FOMC meeting begins (decision 6/18 - dot plot release)",
+      "expected_impact": "Rate decision + Summary of Economic Projections (dot plot). Market on hold expected; the dot plot IS the catalyst. March dot plot showed 7 members no-cut and 7 with one cut, median 3.4%. With hot May NFP and elevated inflation expectations, any DOT moving toward a hike (or median rising from 3.4%) = hawkish confirmation already priced in by Friday's 4.54% 10Y. Any position taken between now and 6/17 should be reviewed for cut/hold at the 0800 Tuesday 6/16 checkpoint."
+    },
+    {
+      "date": "2026-06-22",
+      "ticker": "market/MRVL/FLEX",
+      "event": "S&P 500 inclusion effective at the open (MRVL + FLEX in, POOL + CPB out)",
+      "expected_impact": "Mechanical index-fund forced-flow event for MRVL and FLEX — announced Fri 2026-06-05 AH per S&P Dow Jones Indices. S&P 500 trackers must hold the new constituents at inclusion weight, so accumulation begins immediately after the announcement and concentrates into the close on 2026-06-19 (last session before effective). MRVL pre-mkt 6/8 +9% to $287 off Friday's $263.47 panic close. The MRVL pre-written conditional trigger (pending_recommendations 2026-06-08, conditional on Wed binaries clearing) is structured to position INTO this catalyst on a pullback-that-holds entry. After 6/22 open the structural bid is in price and the entry asymmetry is gone — that is why the MRVL trigger auto-retires 6/19."
+    },
+    {
+      "date": "2026-06-26",
+      "ticker": "market/CRWV",
+      "event": "FTSE Russell reconstitution effective (CRWV joins Russell 3000)",
+      "expected_impact": "Forced index-fund buying into the close; structural bid for new entrants. CRWV active watch retired 2026-06-03 but catalyst retained. As of 6/7 close (CRWV $100.39), down ~40% from original watch zone - showing structural balance-sheet stress consistent with note-2026-06-02-crwv-balance-sheet-lens. Russell flow is mechanical regardless of price; watching for whether a base forms in the $95-105 region in the next 2 weeks. If base prints, CRWV becomes a defined-risk forced-flow trade; if equity continues lower into the catalyst, that itself is evidence the equity story is structurally broken."
+    },
+    {
+      "date": "2026-08-26",
+      "ticker": "NVDA",
+      "event": "NVDA earnings (next)",
+      "expected_impact": "Binary event; ~11 weeks out. No near-term earnings risk on NVDA watch. The NVDA re-engagement bar in retired_watches is governed by price action and sector dispersion, not this date - the date sets the next valid re-look catalyst per lessons.json principle p-retirement-bright-lines-bind-to-next-real-catalyst."
+    }
+  ]
+}

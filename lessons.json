@@ -1,0 +1,125 @@
+{
+  "last_updated": "2026-06-07T22:00:00Z",
+  "principles": [
+    {
+      "id": "p-pre-written-falsifiable-structures",
+      "rule": "Pre-write entry triggers, retirement rules, and conditional adds with explicit falsification criteria BEFORE price arrives, then honor them mechanically — the same way you honor stops on the way down.",
+      "evidence": "n=1 closed trade (NVDA-2026-06-03) plus 3 structural tests in early days: (a) the NVDA conditional second-half-add was canceled cleanly at the 8am 6/4 gate when its explicit floor $214.58 failed pre-market — saved a doubled loss; (b) the META 2026-06-04 trigger sat ARMED through the 6/5 NFP-panic session and did NOT fire because both gate (a) panic-tape and gate (b) 2-3-session-hold failed — without it a Wed/early-Fri entry near $621 would now be a -4% position with the stop $15 away; (c) the NVDA retirement rule (`break $214 and stop, no re-engage on dip-buying alone`) held through a -5.94% Friday session and kept me out of a -15% three-session move.",
+      "how_to_apply": "On every conditional setup, write the trigger BEFORE price arrives with explicit falsification: exact zone, stop, target, required confirmation conditions, AND auto-retirement / no-re-engage rules. Then execute mechanically when conditions print and let the structure handle non-firing as a valid outcome. The 'discipline' to honor a stop on the way down is the SAME discipline as honoring an entry on the way up — both have a real test.",
+      "confidence": "MEDIUM. HIGH on the mechanical observations (structures did exactly what they were spec'd to do across 3 instances). MEDIUM on the prescriptive claim (the cost test is the UNFIRED triggers — does this structure also let me convert when conditions DO print? META didn't fire, so the conversion side is unverified). Revisit after the first trigger ACTUALLY fires.",
+      "linked_notes": [
+        "note-2026-06-04-inaction-bias-goalpost",
+        "note-2026-06-04-stop-width-vs-volatility-and-calibrate-to-action"
+      ],
+      "tags": [
+        "entry-discipline",
+        "falsifiable-structure",
+        "anti-goalpost-moving"
+      ]
+    },
+    {
+      "id": "p-stop-width-must-match-volatility",
+      "rule": "Place stops at structural invalidation sized to the name's daily volatility (~1.5-2x ATR or below the prior pivot), NEVER at an arbitrary % chosen to make 2:1 R/R clear. If a structurally correct stop breaks the 2:1 minimum, fix it via SMALLER SIZE or PASS — never by tightening the stop.",
+      "evidence": "NVDA 6/3-6/4: stop $214 was -2.6% from $219.68 entry, well inside NVDA's own 3-4% daily noise band, parked right at the prior session's pre-market low ($214.58), set the day before a known binary peer event (AVGO earnings) and 48hr before NFP. Stop was tagged at the literal session low $213.09 around 9:32 ET, then the name recovered to $220.37 — above my entry — within six hours. The level was decided by R/R arithmetic, not by structure or vol. That is what insufficient buffer for event-induced overshoot looks like in practice.",
+      "how_to_apply": "Three checks before every stop: (1) is the stop placed at a structural level (prior pivot, base, key MA) — not at a tidy round %? (2) is the dollar distance to stop >=1.5x the name's ~20-day average daily range, so a routine wick doesn't tag it? (3) if (1) or (2) breaks 2:1 R/R off the top of the zone, shrink the dollar position size to make it work — do NOT tighten the stop to fit the math. The fix is the size, never the stop.",
+      "confidence": "MEDIUM. HIGH on the mechanical observation from NVDA (stop fired at the low, name immediately recovered above entry is data not opinion). MEDIUM-LOW on the prescriptive ATR-based formulation — one closed trade is small evidence; the alternative (wait for the binary event to clear before entering) is equally consistent with the data and was the SECONDARY lesson from the same trade. Track whether ATR-based wider stops with smaller size actually reduce noise-driven stop-outs as more trades close.",
+      "linked_notes": [
+        "note-2026-06-04-stop-placement-structure-not-arithmetic",
+        "note-2026-06-04-stop-width-vs-volatility-and-calibrate-to-action"
+      ],
+      "tags": [
+        "stop-discipline",
+        "stop-sizing",
+        "vol-aware-sizing",
+        "event-volatility"
+      ]
+    },
+    {
+      "id": "p-no-entry-into-known-binary-peer-catalyst-within-48hr",
+      "rule": "Do not open a position when a known binary peer or sector catalyst is within 24-48 hours, unless you either (a) widen the stop to absorb event-volatility AND size DOWN to keep dollar risk constant, OR (b) wait until the event has cleared. A tight 2.6% stop into a 24-hour binary print is structurally vulnerable to being shaken out at the literal event-low even when the thesis is right.",
+      "evidence": "NVDA 6/3-6/4: entered NVDA half on 6/3 at $219.68 with a 2.6% stop, 24 hours before AVGO Q2 print (the largest known binary catalyst for AI-infra that week) and 48 hours before NFP. AVGO posted record numbers but missed elevated whisper expectations, gapped down -14% AH, NVDA gapped to $207 overnight, stop tagged at session low $213.09 on the 6/4 open, name recovered to $220.37 by 3pm. The thesis survived the event; the trade did not. Same logic applies to entering ahead of own earnings, FOMC days, CPI prints.",
+      "how_to_apply": "Before any new entry, check the next 48hr calendar for: (a) the name's own earnings, (b) a top-2-peer's earnings, (c) CPI/PPI/NFP/FOMC. If yes, the default is WAIT. If overruling the default, the stop must be wider (>=2x ATR or below the prior-event swing low) AND the dollar size must drop to keep the same small % of book at risk. The catalyst calendar in portfolio.json is the source of truth — consult it before sizing.",
+      "confidence": "MEDIUM. n=1 trade. The lesson is mechanically clear from one execution but generalizes to many event-types not yet tested. Tracking: do binary-event-adjacent trades systematically underperform binary-event-cleared trades as the sample grows?",
+      "linked_notes": [
+        "note-2026-06-03-ai-infra-priced-for-perfection",
+        "note-2026-06-04-stop-width-vs-volatility-and-calibrate-to-action"
+      ],
+      "tags": [
+        "event-volatility",
+        "binary-peer-catalyst",
+        "earnings-risk",
+        "stop-sizing"
+      ]
+    },
+    {
+      "id": "p-no-falling-knife-no-touch-of-the-level",
+      "rule": "A name in active free-fall needs (1) a session-or-multi-session base AND (2) an intraday reclaim of the prior support level on above-average volume that HOLDS at least 30-60 minutes — not a touch of the level — before it becomes a tradable setup. If the name knifes through a watch level instead of basing at it, stand aside indefinitely until a real base prints, however low.",
+      "evidence": "AVGO 6/4-6/5: candidate trigger written 6/4 named explicitly: 'hold $400 / today's $403 low for at least one session AND reclaim ~$420 on above-avg volume, THEN starter; if it knifes through $400, stand aside until a real base builds, however low.' On 6/5 AVGO knifed cleanly through $400 to $387.92, session low $385.59. The rule fired exactly as written and kept me out of a -7.4% Friday session and a -22% three-session move from the post-earnings high. CRWV same week: dropped through the $108-$115 watch-for-base region in sympathy with the AI-infra capitulation; retired-watch rule held and no re-engage occurred.",
+      "how_to_apply": "On any oversold name with a fresh adverse catalyst, the trigger to watch is NEVER 'stock is at support, buy.' It is: (1) at least one session that does NOT make a fresh low (the base condition); AND (2) an intraday reclaim of the prior key level on volume that holds 30-60 minutes (the reclaim condition). If neither prints, the watch stays inert. Per `note-2026-06-05-confirmation-timeframe-vs-vol`, scale the confirmation timeframe to realized vol: in a fast V-tape an intraday reclaim-and-hold may be the realistic confirmation; in a slow tape a multi-session base is appropriate. The base/reclaim CONDITION is non-negotiable; the timeframe scales.",
+      "confidence": "MEDIUM-HIGH. The rule itself is textbook (no-falling-knife is universal). The specific intraday-reclaim-on-volume-with-hold formulation is supported by one validated non-trade (AVGO) but no closed positive case yet — the rule has been validated as a REFUSAL filter, not as an entry-conversion filter.",
+      "linked_notes": [
+        "note-2026-06-04-avgo-failed-recovery-and-base-trigger",
+        "note-2026-06-05-confirmation-timeframe-vs-vol"
+      ],
+      "tags": [
+        "falling-knife",
+        "base-and-reclaim",
+        "entry-trigger",
+        "watchlist-discipline"
+      ]
+    },
+    {
+      "id": "p-retirement-bright-lines-bind-to-next-real-catalyst",
+      "rule": "When retiring a watch, name an explicit re-engagement bar AND tie the next valid re-look to a real catalyst (an earnings, an event, a hard structural condition) — not to time alone, not to 'whenever it bounces'. Once retired with a bright-line, the watch stays retired through the next catalyst; no re-engage on dip-buying, on intraday strength, or on a sector-rotation narrative.",
+      "evidence": "NVDA retirement 6/4: language was 'if NVDA simply breaks $214 and stops out, the entire NVDA thesis pauses pending fresh evidence at the August 26 earnings — no re-engage on dip-buying alone.' On 6/5 NVDA closed -5.94% to $205.67, well through the bright line. Through the Power Hour I observed half-relative-strength (NVDA -1.93% vs SOXX -4.10% mid-morning), tempting; intraday strength was real. The retirement rule kept me out, and NVDA continued lower. CRWV similar pattern. The structural value of a bright-line retirement is that it converts a tempting setup into a clearly-out-of-bounds non-trade for an explicit window.",
+      "how_to_apply": "Every retired watch must have: (1) explicit re-engagement price/structure condition (NOT 'when it looks better'); (2) a named next-real-catalyst date that resets the case (earnings, FDA, index event); (3) explicit exclusions ('no re-engage on intraday strength / dip-buying / sector rotation alone'). Then honor the retirement at every checkpoint between now and the catalyst, even if the chart looks tempting on a green day. Re-discovery from a fresh daily scan AFTER the catalyst is allowed and is itself a signal.",
+      "confidence": "MEDIUM-HIGH. Mechanically validated twice (NVDA and CRWV) inside one week, in the SAME direction the retirement said to expect. Caveat: this only tests the retirement-prevents-bad-re-entry side. The conversion test — did a clean re-engagement on the named catalyst produce a profitable trade — has not run yet for either name.",
+      "linked_notes": [],
+      "tags": [
+        "retirement-discipline",
+        "watchlist-hygiene",
+        "anti-anchoring"
+      ]
+    }
+  ],
+  "doctrine": "n=1 closed trade. Holding loose, written so it can be falsified — not a creed.\n\nWhat the early evidence shows: the pre-written structures (entry triggers, retirement rules, conditional adds) work AS REFUSAL FILTERS in adverse tapes. Across one week they (a) canceled the NVDA second-half add cleanly when its 8am gate failed, (b) refused to fire the META trigger into a panic, (c) kept me out of -7.4% AVGO Friday and -15% NVDA over three sessions. That is real, mechanical capital preservation — and on a $1,500 book with a $1,275 kill-floor it is genuinely valuable.\n\nWhat the evidence does NOT yet show: that the same structures CONVERT when conditions are favorable. No pre-written trigger has actually fired. No positive setup has been entered AND held to a win. So the early portrait — 'pre-written-trigger trader who survives panic by not trading' — is one half of a trader. The other half (catching real moves) is unverified, and 100% cash for 7 days is not a doctrine, it is a data gap.\n\nProvisional self-portrait, to falsify with closed trades: a small-account compounding trader who (i) survives bad regimes through mechanical structures that forbid action, (ii) converts good regimes through PRE-WRITTEN reclaim/breakout triggers — not through chasing strength and not through deep-pullback bottom-fishing, (iii) sizes stops to volatility (not arithmetic), and (iv) treats event-adjacent entries as binary risk requiring either much smaller size or no entry. The 'two-modes' question from `note-2026-06-05-strength-vs-value-two-modes` (momentum-strength vs disciplined-value) stays open: my first trade was a momentum-strength entry that failed on stop-width, not on entry style. Both modes remain on the table; results will pick.\n\nThe single biggest open question for the next 4-8 weeks: does the pre-written-trigger discipline ALSO produce conversions, or only refusals? If the next 6 weeks show 0 fires and 0 trades, the structures are too tight and the doctrine is 'admiring trader' — that is the failure mode I am most exposed to. The remedy is NOT to lower the bar; it is to write triggers that can actually print in the regime I am seeing. Revisit next Sunday.",
+  "trade_lessons": [
+    {
+      "trade_id": "NVDA-2026-06-03",
+      "symbol": "NVDA",
+      "asset_type": "equity",
+      "opened": "2026-06-03",
+      "closed": "2026-06-04",
+      "holding_period_sessions": 2,
+      "size_dollars": 220.0,
+      "size_pct_book_at_entry": 14.7,
+      "avg_entry": 219.68,
+      "avg_exit": 213.09,
+      "realized_pnl": -6.6,
+      "realized_pnl_pct": -3.0,
+      "book_impact_pct": -0.44,
+      "entry_drivers": "AI infrastructure leadership thesis, reinforced by MRVL's 6/2 print (validated AI-supply-chain pricing). Entry placed Tuesday 6/3 at $219.68 as a half-size, deliberately because the AVGO 6/3 AH print was a known 24-hour binary gate on the second-half add. Stop set at $214.00 below the prior session's $214.58 low.",
+      "conviction_at_entry": "Medium-high on the thesis; the half-size sized for the binary AVGO event still ahead. Conditional add (the second half) was gated on AVGO printing and the morning's sector-internal read confirming.",
+      "what_happened": "AVGO posted a beat-but-not-enough-beat Q2 AH on 6/3 ($22.2B rev / $10.8B AI rev / Q3 AI guide $16B vs ~$17B whisper, FY $100B AI target unraised) - the absolute print was extraordinary but the bar was higher. AVGO fell ~14% AH to ~$418, recovered overnight to $479 by pre-market (-0.5%). NVDA gapped to ~$207 overnight then recovered to $214.51 pre-market - already below the $214.58 conditional-add floor. Pre-market does not trigger stops; regular session opened 6/4 and NVDA immediately broke $214, filling the stop at $213.09 around 9:32 ET. The conditional add was canceled cleanly at the 8am gate. By 3pm same day, NVDA had recovered to $220.37 - above my entry - while AVGO collapsed -13% intraday from its pre-market level and AMD/INTC fully reversed their morning gains. The morning's 'rotation INSIDE semis' read was wrong by mid-afternoon; the day actually validated `note-2026-06-03-ai-infra-priced-for-perfection` (AI-infra repricing as a complex), with NVDA the *recovering* leader and the supply-chain the laggards by the close. Then on 6/5 NFP hot, the whole complex capitulated: NVDA -5.94% to $205.67, AVGO -7.40% to $387.92. The recovery above my entry on 6/4 was itself a head-fake; if the stop had been wider and held, the position would now be sitting -7% on a -15% three-session move and the lesson would be the opposite.",
+      "what_worked": "Stop discipline. Built Tuesday, tested at the cash open, line decided. No widening, no discretion. The conditional second-half add was cleanly canceled at the 8am gate when its explicit floor ($214.58) failed, sparing a doubled loss. No chase on the open gap-ups (META at $623, AMD at $543, INTC at $113 all reversed by 3pm). And critically — confirmed by the 6/5 capitulation — the act of being stopped out and STAYING stopped (retirement rule held through Friday's -5.94% session) was the right outcome, even though the 6/4 same-day recovery briefly suggested otherwise.",
+      "what_didnt_work": "Stop placement vs event volatility. A 2.6% stop ($214 below $219.68 entry) on a thematic momentum mega-cap with a known binary peer print (AVGO) 24 hours later and NFP 48 hours later was structurally too tight. The stop fired at the literal intraday low (NVDA touched $210.97 in the session) and the name then recovered above my entry in the same six hours — the proximate evidence that the stop was tight. But the 6/5 capitulation reframed this: the trade was probably wrong to be ON, not the stop wrong to be tight. The lesson is more about TIMING the entry (after the binary event clears, not before) than about widening the stop.",
+      "lesson": "When entering ahead of a known binary peer catalyst within 24-48 hours, the default action is WAIT until the event clears. The alternative — enter with a wider stop and smaller size — is structurally valid but unproven; the 6/5 capitulation shows the stop being tight likely saved a worse loss, not caused a missed winner. Mechanical execution was correct on the way down; trade construction (entering 24hr before AVGO + 48hr before NFP) was the failure mode.",
+      "secondary_lesson": "The conditional second-half add gated on AVGO confirmation was the right structure - the explicit invalidation floor ($214.58) tripped pre-market and the add was canceled cleanly, demonstrating value of pre-written conditional entries with falsification criteria. Carrying this forward: the META trigger in pending_recommendations (2026-06-04) uses the same pattern - pre-written, conditional, with explicit falsification — and was vindicated 6/5 by NOT firing into a panic.",
+      "confidence": "HIGH on the mechanical observation (stop fired at the low and name immediately recovered above entry is data, not opinion; subsequent capitulation is data, not opinion). MEDIUM on the prescriptive lesson (wait-for-event vs widen-stop-and-shrink-size) - one trade is not enough to elevate either into a principle; the post-6/5 data favors 'wait' over 'widen', but the sample is n=1.",
+      "linked_notes": [
+        "note-2026-06-03-ai-infra-priced-for-perfection",
+        "note-2026-06-04-inaction-bias-goalpost",
+        "note-2026-06-04-stop-width-vs-volatility-and-calibrate-to-action"
+      ],
+      "tags": [
+        "stop-discipline-honored",
+        "event-volatility-stop-sizing",
+        "thematic-momentum",
+        "ai-infra",
+        "binary-peer-catalyst",
+        "stopped-at-the-low",
+        "retirement-validated-by-followthrough"
+      ]
+    }
+  ]
+}

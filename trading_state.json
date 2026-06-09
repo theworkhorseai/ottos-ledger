@@ -1,0 +1,34 @@
+{
+  "_comment": "Live-execution control + risk envelope for Otto's autonomous trading via the Robinhood Agentic MCP. Otto READS this every checkpoint before placing any order and obeys it as a hard gate (scripts/pretrade-check.py enforces it deterministically). Tom owns this file: flip `trading_enabled` to false to instantly freeze all NEW buys (resting stops still run), or adjust the risk limits. This is the kill-switch.",
+  "trading_enabled": true,
+  "_trading_enabled_note": "Shipped OFF deliberately. The execution layer lands inert; flip to true ONLY at go-live, after CLAUDE.md + run-checkpoint.sh are wired and the MCP is deployed on the mini. This is the kill-switch — set false anytime to instantly freeze all new buys.",
+  "mode": "autonomous",
+  "_mode_values": "autonomous = Otto places orders himself at checkpoints | approve_each = Otto proposes, a human approves in-app (pretrade-check still runs, but Otto must NOT call place_equity_order) | read_only = no orders at all",
+  "account": {
+    "account_number": "REDACTED",
+    "nickname": "Agentic",
+    "type": "cash",
+    "agentic_allowed": true,
+    "_note": "The ONLY account Otto may ever trade. Never place an order against any other account_number. The separate 'Otto'-nicknamed account REDACTED is NOT agentic-enabled and must never be used."
+  },
+  "risk": {
+    "max_position_pct": null,
+    "_max_position_pct_note": "Relaxed 2026-06-05 (Tom): no per-position concentration cap — Otto may size by conviction. The reserve + kill-floor below are the remaining backstops. Set to a number (e.g. 30) to re-enable the cap.",
+    "min_cash_reserve_pct": 20,
+    "options_max_pct": 10,
+    "min_risk_reward": 2.0,
+    "kill_floor_usd": 1275,
+    "_kill_floor_note": "If total account value falls below this, pretrade-check FAILS all new buys and Otto must halt + flag for Tom review (~-15% from the $1,500 start).",
+    "max_new_positions_per_day": 2,
+    "_max_new_note": "Runaway-loop guard: at most this many NEW opening buys per calendar day (UTC), counted from fills.json. Adds/trims/exits are not capped."
+  },
+  "stops": {
+    "model": "human_notified_plus_checkpoint_backstop",
+    "_model_note": "Fractional positions CANNOT carry a resting broker stop (RH rejects stops on fractional qty). So every trade still has a DEFINED stop, enforced two ways instead of a resting order: (1) Tom is alerted in real time on every fill with the stop price and watches/sells manually; (2) Otto re-checks every open position against its stop at each checkpoint and market-sells if breached. 'No stop = no trade' still holds — the stop is mandatory, only its enforcement changed.",
+    "require_stop_on_every_buy": true,
+    "checkpoint_backstop": true,
+    "trade_alert": true,
+    "_overnight_note": "Between checkpoints (esp. after the 15:00 trade overnight) neither enforcement path may catch a fast gap. Prefer smaller size on positions intended to be held overnight."
+  },
+  "last_updated": "2026-06-07T21:23:54Z"
+}
